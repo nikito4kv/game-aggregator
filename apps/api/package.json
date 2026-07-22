@@ -9,7 +9,6 @@
     "start:prod": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:db": "vitest run --config vitest.db.config.ts",
     "build": "node ../../scripts/clean-api-dist.mjs && tsc -p tsconfig.build.json"
   },
   "dependencies": {

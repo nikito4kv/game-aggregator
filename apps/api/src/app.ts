@@ -15,7 +15,6 @@ export function createApp({ resolver, launchService }: AppDependencies) {
   app.use('/games', createGamesRouter(resolver, launchService))
 
   const errors: ErrorRequestHandler = (error: unknown, _request, response, _next) => {
-    void _next
     if (error instanceof ValidationError || (error instanceof SyntaxError && 'body' in error)) {
       response.status(400).json({ error: { message: 'Invalid request' } })
       return
