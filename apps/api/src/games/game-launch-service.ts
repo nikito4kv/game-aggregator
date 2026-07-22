@@ -1,15 +1,16 @@
+import type { GameId } from '@betcraft/game-contracts'
 import { NotFoundError } from './errors.js'
 import type { GameRepository } from './repository.js'
 
 export interface LaunchResult {
-  readonly gameId: string
+  readonly gameId: GameId
   readonly launchUrl: string
 }
 
 export class GameLaunchService {
   constructor(private readonly repository: GameRepository) {}
 
-  async launch(gameId: string): Promise<LaunchResult> {
+  async launch(gameId: GameId): Promise<LaunchResult> {
     const game = await this.repository.getById(gameId)
     if (game === null) throw new NotFoundError('Game not found')
     return {

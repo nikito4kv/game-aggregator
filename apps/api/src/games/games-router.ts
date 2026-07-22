@@ -1,18 +1,16 @@
 import {
+  gameIdSchema,
   gameQuerySchema,
   syncRequestSchema,
   syncResultsSchema,
-  type GameId,
   type GameResponse,
   type LaunchResponse,
 } from '@betcraft/game-contracts'
 import { Router, type NextFunction, type Request, type Response } from 'express'
-import { z } from 'zod'
+import type { z } from 'zod'
 import type { Game } from './game.js'
 import type { GameLaunchService } from './game-launch-service.js'
 import type { GameResolverService } from './game-resolver.js'
-
-const idSchema = z.uuid()
 
 export class ValidationError extends Error {}
 
@@ -30,7 +28,7 @@ function route(handler: (request: Request, response: Response) => Promise<void>)
 
 function toGameResponse(game: Game): GameResponse {
   return {
-    id: game.id as GameId, // до волны 2; в волне 2 каст уберётся типизацией домена
+    id: game.id,
     aggregator: game.aggregator,
     externalId: game.externalId,
     name: game.name,
@@ -55,7 +53,7 @@ export function createGamesRouter(
   router.get(
     '/:id',
     route(async (request, response) => {
-      const game = await resolver.getById(parse(idSchema, request.params.id))
+      const game = await resolver.getById(parse(gameIdSchema, request.params.id))
       response.json(toGameResponse(game))
     }),
   )
@@ -69,8 +67,8 @@ export function createGamesRouter(
   router.post(
     '/:id/launch',
     route(async (request, response) => {
-      const result = await launchService.launch(parse(idSchema, request.params.id))
-      const body: LaunchResponse = { gameId: result.gameId as GameId, launchUrl: result.launchUrl }
+      const result = await launchService.launch(parse(gameIdSchema, request.params.id))
+      const body: LaunchResponse = { gameId: result.gameId, launchUrl: result.launchUrl }
       response.json(body)
     }),
   )

@@ -1,5 +1,7 @@
+import type { GameId } from '@betcraft/game-contracts'
+
 export interface Game {
-  readonly id: string
+  readonly id: GameId
   readonly aggregator: string
   readonly externalId: string
   readonly name: string

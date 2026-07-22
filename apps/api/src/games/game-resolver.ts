@@ -1,4 +1,4 @@
-import type { GameQuery, SyncResult } from '@betcraft/game-contracts'
+import type { GameId, GameQuery, SyncResult } from '@betcraft/game-contracts'
 import { logger } from '../logger.js'
 import { NotFoundError } from './errors.js'
 import type { Game } from './game.js'
@@ -6,13 +6,17 @@ import type { GameRepository, Page } from './repository.js'
 import type { GameSyncService } from './game-sync-service.js'
 
 export abstract class GameResolverService {
-  abstract getById(id: string): Promise<Game>
+  abstract getById(id: GameId): Promise<Game>
   abstract find(query: GameQuery): Promise<Page<Game>>
   abstract sync(aggregator?: string): Promise<readonly SyncResult[]>
-  abstract addSyncService(service: GameSyncService): this
+  abstract addSyncService(service: GameSyncService): GameResolverService
 }
 
-export class GameResolver extends GameResolverService {
+// Литеральные типы защищают внутренних вызывающих (container, тесты):
+// resolver.sync('опечатка') не скомпилируется.
+// На HTTP-границе агрегатор приходит строкой из body, поэтому
+// рантайм-проверка #services.get(...) + NotFoundError остаётся обязательной.
+export class GameResolver<TAggregators extends string = never> extends GameResolverService {
   readonly #services = new Map<string, GameSyncService>()
   readonly #inFlight = new Map<string, Promise<SyncResult>>()
 
@@ -20,7 +24,7 @@ export class GameResolver extends GameResolverService {
     super()
   }
 
-  async getById(id: string): Promise<Game> {
+  async getById(id: GameId): Promise<Game> {
     const game = await this.repository.getById(id)
     if (game === null) throw new NotFoundError('Game not found')
     return game
@@ -30,7 +34,7 @@ export class GameResolver extends GameResolverService {
     return this.repository.find(query)
   }
 
-  async sync(aggregator?: string): Promise<readonly SyncResult[]> {
+  async sync(aggregator?: TAggregators): Promise<readonly SyncResult[]> {
     if (aggregator !== undefined) {
       const service = this.#services.get(aggregator)
       if (service === undefined) throw new NotFoundError(`Unknown aggregator: ${aggregator}`)
@@ -39,7 +43,7 @@ export class GameResolver extends GameResolverService {
     return Promise.all([...this.#services.values()].map((service) => this.#run(service)))
   }
 
-  addSyncService(service: GameSyncService): this {
+  addSyncService<TNext extends string>(service: GameSyncService<TNext>): GameResolver<TAggregators | TNext> {
     this.#services.set(service.aggregator, service)
     return this
   }

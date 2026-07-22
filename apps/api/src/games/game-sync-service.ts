@@ -14,8 +14,8 @@ export interface SyncOutcome {
 
 export const DEFAULT_TIMEOUT_MS = 5_000
 
-export abstract class GameSyncService {
-  abstract readonly aggregator: string
+export abstract class GameSyncService<TAggregator extends string = string> {
+  abstract readonly aggregator: TAggregator
   abstract sync(): Promise<SyncOutcome>
 }
 

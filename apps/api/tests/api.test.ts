@@ -1,4 +1,4 @@
-import { syncResultsSchema, type GameQuery } from '@betcraft/game-contracts'
+import { syncResultsSchema, type GameId, type GameQuery } from '@betcraft/game-contracts'
 import request from 'supertest'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.js'
@@ -27,7 +27,7 @@ class FailingSyncService extends GameSyncService {
 }
 
 class ThrowingRepository extends GameRepository {
-  getById(_id: string): Promise<Game | null> {
+  getById(_id: GameId): Promise<Game | null> {
     return Promise.reject(new UpstreamError('launch aggregator unreachable', 'test'))
   }
   find(): ReturnType<GameRepository['find']> {
@@ -40,7 +40,7 @@ class ThrowingRepository extends GameRepository {
 
 describe('games API', () => {
   let app: ReturnType<typeof createApp>
-  let gameId: string
+  let gameId: GameId
 
   beforeEach(async () => {
     const repository = new InMemoryGameRepository([
@@ -52,7 +52,9 @@ describe('games API', () => {
         category: 'slots',
       },
     ])
-    gameId = (await repository.find(defaultQuery)).items[0]?.id ?? ''
+    const [game] = (await repository.find(defaultQuery)).items
+    if (!game) throw new Error('expected a seeded game')
+    gameId = game.id
     const resolver = new GameResolver(repository).addSyncService(new FakeSyncService())
     app = createApp({ resolver, launchService: new GameLaunchService(repository) })
   })

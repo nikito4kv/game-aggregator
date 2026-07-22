@@ -1,4 +1,4 @@
-import type { GameQuery } from '@betcraft/game-contracts'
+import type { GameId, GameQuery } from '@betcraft/game-contracts'
 import type { Game, GameDraft } from './game.js'
 
 export interface Page<TEntity> {
@@ -17,4 +17,4 @@ export abstract class Repository<TEntity, TId, TDraft> {
   abstract saveMany(items: readonly TDraft[]): Promise<readonly TEntity[]>
 }
 
-export abstract class GameRepository extends Repository<Game, string, GameDraft> {}
+export abstract class GameRepository extends Repository<Game, GameId, GameDraft> {}

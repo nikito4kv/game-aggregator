@@ -1,4 +1,4 @@
-import type { GameQuery } from '@betcraft/game-contracts'
+import { gameIdSchema, type GameQuery } from '@betcraft/game-contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { NotFoundError } from '../src/games/errors.js'
 import { GameResolver } from '../src/games/game-resolver.js'
@@ -30,12 +30,14 @@ describe('GameResolver', () => {
       ]),
     )
     const page = await resolver.find(defaultQuery)
-    await expect(resolver.getById(page.items[0]?.id ?? '')).resolves.toEqual(page.items[0])
+    const [game] = page.items
+    if (!game) throw new Error('expected a seeded game')
+    await expect(resolver.getById(game.id)).resolves.toEqual(game)
   })
 
   it('throws when a game is missing', async () => {
     await expect(
-      new GameResolver(new InMemoryGameRepository()).getById(crypto.randomUUID()),
+      new GameResolver(new InMemoryGameRepository()).getById(gameIdSchema.parse(crypto.randomUUID())),
     ).rejects.toBeInstanceOf(NotFoundError)
   })
 
