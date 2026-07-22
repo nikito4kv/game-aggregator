@@ -14,5 +14,12 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './tests/setup.ts',
     include: ['tests/**/*.test.tsx'],
+    coverage: {
+      provider: 'v8',
+      thresholds: { lines: 80, branches: 80 },
+      include: ['src/**'],
+      // точка входа: не тестируется напрямую, только через компоненты
+      exclude: ['src/main.tsx'],
+    },
   },
 })

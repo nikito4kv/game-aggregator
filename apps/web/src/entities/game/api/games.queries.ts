@@ -1,8 +1,8 @@
 import { queryOptions } from '@tanstack/react-query'
-import { fetchGames } from './games.api'
+import { fetchGames, type GamesRequest } from './games.api'
 
-export const gamesQuery = () =>
+export const gamesQuery = (request: GamesRequest = {}) =>
   queryOptions({
-    queryKey: ['games'],
-    queryFn: fetchGames,
+    queryKey: ['games', request],
+    queryFn: () => fetchGames(request),
   })

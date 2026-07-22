@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+:root {
+  --color-surface: #ffffff;
+  --color-border: var(--color-slate-200); /* Tailwind v4 отдаёт палитру переменными */
+  --color-muted: var(--color-slate-500);
+}
+
 body {
   margin: 0;
   min-width: 320px;

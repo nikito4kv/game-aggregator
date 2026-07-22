@@ -1,12 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { CASINO_COMPONENTS } from '../src/brands/casino/casino.components'
 import { LIVE_COMPONENTS } from '../src/brands/live/live.components'
 import { GameCard } from '../src/entities/game/ui/GameCard'
 import { ComponentsProvider } from '../src/shared/ui/components-context'
-import { game } from './test-server'
+import { game, server } from './test-server'
 
 function renderCard(components = CASINO_COMPONENTS) {
   return render(
@@ -36,5 +37,14 @@ describe('GameCard', () => {
       'href',
       'https://games.example/launch/test',
     )
+  })
+
+  it('shows an alert and re-enables the button when launch fails', async () => {
+    server.use(http.post('/api/games/:id/launch', () => HttpResponse.json({}, { status: 500 })))
+    renderCard()
+    const button = screen.getByRole('button', { name: 'Играть' })
+    await userEvent.setup().click(button)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось запустить игру')
+    expect(button).toBeEnabled()
   })
 })

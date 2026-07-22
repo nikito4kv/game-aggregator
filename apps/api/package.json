@@ -8,7 +8,7 @@
     "start": "tsx src/server.ts",
     "start:prod": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "build": "node ../../scripts/clean-api-dist.mjs && tsc -p tsconfig.build.json"
   },
   "dependencies": {
@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/express": "5.0.6",
     "@types/supertest": "6.0.3",
+    "@vitest/coverage-v8": "^4.1.10",
     "supertest": "7.2.2",
     "tsx": "4.23.1",
     "vitest": "4.1.10"
