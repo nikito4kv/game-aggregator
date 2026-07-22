@@ -44,7 +44,8 @@ export abstract class AdapterGameSyncService<TExternal> extends GameSyncService 
     const externalGames = await this.fetchGames()
     const adapted = externalGames.map((item) => this.adapt(item))
     for (const result of adapted) {
-      if (!result.ok) logger.warn('game rejected', { aggregator: this.aggregator, reason: result.message })
+      if (!result.ok)
+        logger.warn('game rejected', { aggregator: this.aggregator, reason: result.message })
     }
     const valid = adapted
       .filter((result): result is Extract<AdaptResult, { ok: true }> => result.ok)

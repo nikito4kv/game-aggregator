@@ -86,9 +86,8 @@ describe('AdapterGameSyncService HTTP behaviour', () => {
 
   it('wraps an invalid response body in an UpstreamError instead of a bare ZodError', async () => {
     const repository = new InMemoryGameRepository()
-    vi.stubGlobal(
-      'fetch',
-      () => Promise.resolve(new Response(JSON.stringify({ not: 'an array' }), { status: 200 })),
+    vi.stubGlobal('fetch', () =>
+      Promise.resolve(new Response(JSON.stringify({ not: 'an array' }), { status: 200 })),
     )
     const service = new AggregatorASyncService(repository, 'http://example.test/games')
     await expect(service.sync()).rejects.toBeInstanceOf(UpstreamError)

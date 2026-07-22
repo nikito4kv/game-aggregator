@@ -43,7 +43,9 @@ export class GameResolver<TAggregators extends string = never> extends GameResol
     return Promise.all([...this.#services.values()].map((service) => this.#run(service)))
   }
 
-  addSyncService<TNext extends string>(service: GameSyncService<TNext>): GameResolver<TAggregators | TNext> {
+  addSyncService<TNext extends string>(
+    service: GameSyncService<TNext>,
+  ): GameResolver<TAggregators | TNext> {
     this.#services.set(service.aggregator, service)
     return this
   }

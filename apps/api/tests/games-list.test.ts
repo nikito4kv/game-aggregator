@@ -11,9 +11,27 @@ describe('GET /games', () => {
 
   beforeEach(() => {
     const repository = new InMemoryGameRepository([
-      { aggregator: 'a', externalId: '1', name: 'Fruit Fiesta', provider: 'Studio', category: 'slots' },
-      { aggregator: 'a', externalId: '2', name: 'Blackjack Pro', provider: 'Studio', category: 'table' },
-      { aggregator: 'b', externalId: '3', name: 'Fruit Ninja', provider: 'Studio', category: 'arcade' },
+      {
+        aggregator: 'a',
+        externalId: '1',
+        name: 'Fruit Fiesta',
+        provider: 'Studio',
+        category: 'slots',
+      },
+      {
+        aggregator: 'a',
+        externalId: '2',
+        name: 'Blackjack Pro',
+        provider: 'Studio',
+        category: 'table',
+      },
+      {
+        aggregator: 'b',
+        externalId: '3',
+        name: 'Fruit Ninja',
+        provider: 'Studio',
+        category: 'arcade',
+      },
     ])
     const resolver = new GameResolver(repository)
     app = createApp({ resolver, launchService: new GameLaunchService(repository) })

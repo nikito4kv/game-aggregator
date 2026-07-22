@@ -49,7 +49,9 @@ describe('integration: sync stitched to GET /games over HTTP', () => {
     const drafts = Array.from({ length: 5 }, (_, index) =>
       draft({ externalId: String(index), name: `Game ${index}` }),
     )
-    const resolver = new GameResolver(repository).addSyncService(new SeedingSyncService(repository, drafts))
+    const resolver = new GameResolver(repository).addSyncService(
+      new SeedingSyncService(repository, drafts),
+    )
     const app = createApp({ resolver, launchService: new GameLaunchService(repository) })
 
     await request(app)
@@ -74,7 +76,9 @@ describe('integration: sync stitched to GET /games over HTTP', () => {
     const drafts = Array.from({ length: 5 }, (_, index) =>
       draft({ externalId: String(index), name: `Game ${index}` }),
     )
-    const resolver = new GameResolver(repository).addSyncService(new SeedingSyncService(repository, drafts))
+    const resolver = new GameResolver(repository).addSyncService(
+      new SeedingSyncService(repository, drafts),
+    )
     const app = createApp({ resolver, launchService: new GameLaunchService(repository) })
 
     await request(app).post('/games/sync').send({}).expect(200)

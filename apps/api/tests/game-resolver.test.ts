@@ -37,7 +37,9 @@ describe('GameResolver', () => {
 
   it('throws when a game is missing', async () => {
     await expect(
-      new GameResolver(new InMemoryGameRepository()).getById(gameIdSchema.parse(crypto.randomUUID())),
+      new GameResolver(new InMemoryGameRepository()).getById(
+        gameIdSchema.parse(crypto.randomUUID()),
+      ),
     ).rejects.toBeInstanceOf(NotFoundError)
   })
 

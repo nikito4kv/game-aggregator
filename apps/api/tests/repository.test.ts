@@ -31,7 +31,9 @@ describe('InMemoryGameRepository', () => {
   it('paginates: total counts the filtered set, items are sliced by limit/offset', async () => {
     const repository = new InMemoryGameRepository()
     await repository.saveMany(
-      Array.from({ length: 5 }, (_, index) => draft({ externalId: String(index), name: `Game ${index}` })),
+      Array.from({ length: 5 }, (_, index) =>
+        draft({ externalId: String(index), name: `Game ${index}` }),
+      ),
     )
 
     const page = await repository.find({ limit: 2, offset: 1 })
@@ -59,8 +61,12 @@ describe('InMemoryGameRepository', () => {
 
   it('does not conflict when different aggregators share the same externalId', async () => {
     const repository = new InMemoryGameRepository()
-    const [a] = await repository.saveMany([draft({ aggregator: 'aggregator-a', externalId: 'shared' })])
-    const [b] = await repository.saveMany([draft({ aggregator: 'aggregator-b', externalId: 'shared' })])
+    const [a] = await repository.saveMany([
+      draft({ aggregator: 'aggregator-a', externalId: 'shared' }),
+    ])
+    const [b] = await repository.saveMany([
+      draft({ aggregator: 'aggregator-b', externalId: 'shared' }),
+    ])
 
     expect(a?.id).not.toBe(b?.id)
     const page = await repository.find({ limit: 50, offset: 0 })

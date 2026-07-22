@@ -16,7 +16,11 @@ export function createContainer() {
     },
   ])
   const resolver = new GameResolver(repository)
-    .addSyncService(new AggregatorASyncService(repository, 'http://127.0.0.1:4101/games', DEFAULT_TIMEOUT_MS))
-    .addSyncService(new AggregatorBSyncService(repository, 'http://127.0.0.1:4102/games', DEFAULT_TIMEOUT_MS))
+    .addSyncService(
+      new AggregatorASyncService(repository, 'http://127.0.0.1:4101/games', DEFAULT_TIMEOUT_MS),
+    )
+    .addSyncService(
+      new AggregatorBSyncService(repository, 'http://127.0.0.1:4102/games', DEFAULT_TIMEOUT_MS),
+    )
   return { resolver, launchService: new GameLaunchService(repository) }
 }
