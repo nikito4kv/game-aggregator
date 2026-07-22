@@ -1,0 +1,14 @@
+@use '../../../styles/abstracts' as *;
+
+.card {
+  border: 1px solid $border;
+  background: $surface;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 18px 50px rgb(15 23 42 / 8%);
+}
+
+.metadata {
+  color: $muted;
+  margin: 0.25rem 0 1rem;
+}
