@@ -19,6 +19,9 @@ export const server = setupServer(
     const items = [game].slice(offset, offset + limit)
     return HttpResponse.json({ items, total: 1 })
   }),
+  http.post('/api/games/sync', () =>
+    HttpResponse.json([{ status: 'ok', aggregator: 'aggregator-a', synced: 1, rejected: 0 }]),
+  ),
   http.post('/api/games/:id/launch', ({ params }) =>
     HttpResponse.json({
       gameId: params.id,

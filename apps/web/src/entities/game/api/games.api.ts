@@ -1,8 +1,10 @@
 import {
   gamesPageSchema,
   launchResponseSchema,
+  syncResultsSchema,
   type GamesPage,
   type LaunchResponse,
+  type SyncResult,
 } from '@betcraft/game-contracts'
 
 async function readJson(response: Response): Promise<unknown> {
@@ -24,6 +26,19 @@ export async function fetchGames(request: GamesRequest = {}): Promise<GamesPage>
   }
   const query = params.size > 0 ? `?${params.toString()}` : ''
   return gamesPageSchema.parse(await readJson(await fetch(`/api/games${query}`)))
+}
+
+// Пустое тело синхронизирует все зарегистрированные агрегаторы.
+export async function syncGames(): Promise<readonly SyncResult[]> {
+  return syncResultsSchema.parse(
+    await readJson(
+      await fetch('/api/games/sync', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: '{}',
+      }),
+    ),
+  )
 }
 
 export async function launchGame(gameId: string): Promise<LaunchResponse> {
