@@ -1,12 +1,14 @@
 import {
-  gameSchema,
-  gamesSchema,
-  launchResponseSchema,
+  gameQuerySchema,
   syncRequestSchema,
   syncResultsSchema,
+  type GameId,
+  type GameResponse,
+  type LaunchResponse,
 } from '@betcraft/game-contracts'
 import { Router, type NextFunction, type Request, type Response } from 'express'
 import { z } from 'zod'
+import type { Game } from './game.js'
 import type { GameLaunchService } from './game-launch-service.js'
 import type { GameResolverService } from './game-resolver.js'
 
@@ -26,6 +28,17 @@ function route(handler: (request: Request, response: Response) => Promise<void>)
   }
 }
 
+function toGameResponse(game: Game): GameResponse {
+  return {
+    id: game.id as GameId, // до волны 2; в волне 2 каст уберётся типизацией домена
+    aggregator: game.aggregator,
+    externalId: game.externalId,
+    name: game.name,
+    provider: game.provider,
+    category: game.category,
+  }
+}
+
 export function createGamesRouter(
   resolver: GameResolverService,
   launchService: GameLaunchService,
@@ -33,14 +46,17 @@ export function createGamesRouter(
   const router = Router()
   router.get(
     '/',
-    route(async (_request, response) => {
-      response.json(gamesSchema.parse(await resolver.find()))
+    route(async (request, response) => {
+      const query = parse(gameQuerySchema, request.query)
+      const page = await resolver.find(query)
+      response.json({ items: page.items.map(toGameResponse), total: page.total })
     }),
   )
   router.get(
     '/:id',
     route(async (request, response) => {
-      response.json(gameSchema.parse(await resolver.getById(parse(idSchema, request.params.id))))
+      const game = await resolver.getById(parse(idSchema, request.params.id))
+      response.json(toGameResponse(game))
     }),
   )
   router.post(
@@ -53,9 +69,9 @@ export function createGamesRouter(
   router.post(
     '/:id/launch',
     route(async (request, response) => {
-      response.json(
-        launchResponseSchema.parse(await launchService.launch(parse(idSchema, request.params.id))),
-      )
+      const result = await launchService.launch(parse(idSchema, request.params.id))
+      const body: LaunchResponse = { gameId: result.gameId as GameId, launchUrl: result.launchUrl }
+      response.json(body)
     }),
   )
   return router
