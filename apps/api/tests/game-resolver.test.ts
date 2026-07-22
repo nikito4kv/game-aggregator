@@ -1,14 +1,17 @@
-import { describe, expect, it } from 'vitest'
+import type { GameQuery } from '@betcraft/game-contracts'
+import { describe, expect, it, vi } from 'vitest'
 import { NotFoundError } from '../src/games/errors.js'
 import { GameResolver } from '../src/games/game-resolver.js'
-import { GameSyncService, type SyncResult } from '../src/games/game-sync-service.js'
+import { GameSyncService, type SyncOutcome } from '../src/games/game-sync-service.js'
 import { InMemoryGameRepository } from '../src/games/in-memory-game-repository.js'
+
+const defaultQuery: GameQuery = { limit: 50, offset: 0 }
 
 class FakeSyncService extends GameSyncService {
   constructor(readonly aggregator: string) {
     super()
   }
-  sync(): Promise<SyncResult> {
+  sync(): Promise<SyncOutcome> {
     return Promise.resolve({ aggregator: this.aggregator, synced: 1, rejected: 0 })
   }
 }
@@ -26,8 +29,8 @@ describe('GameResolver', () => {
         },
       ]),
     )
-    const games = await resolver.find()
-    await expect(resolver.getById(games[0]?.id ?? '')).resolves.toEqual(games[0])
+    const page = await resolver.find(defaultQuery)
+    await expect(resolver.getById(page.items[0]?.id ?? '')).resolves.toEqual(page.items[0])
   })
 
   it('throws when a game is missing', async () => {
@@ -41,7 +44,67 @@ describe('GameResolver', () => {
       .addSyncService(new FakeSyncService('a'))
       .addSyncService(new FakeSyncService('b'))
     await expect(resolver.sync()).resolves.toHaveLength(2)
-    await expect(resolver.sync('b')).resolves.toEqual([{ aggregator: 'b', synced: 1, rejected: 0 }])
+    await expect(resolver.sync('b')).resolves.toEqual([
+      { status: 'ok', aggregator: 'b', synced: 1, rejected: 0 },
+    ])
     await expect(resolver.sync('missing')).rejects.toBeInstanceOf(NotFoundError)
+  })
+
+  it('isolates a failing aggregator: other results still resolve as ok', async () => {
+    class FailingSyncService extends GameSyncService {
+      readonly aggregator = 'failing'
+      sync(): Promise<SyncOutcome> {
+        return Promise.reject(new Error('boom'))
+      }
+    }
+    const resolver = new GameResolver(new InMemoryGameRepository())
+      .addSyncService(new FakeSyncService('ok-service'))
+      .addSyncService(new FailingSyncService())
+
+    const results = await resolver.sync()
+
+    expect(results).toEqual([
+      { status: 'ok', aggregator: 'ok-service', synced: 1, rejected: 0 },
+      { status: 'failed', aggregator: 'failing', reason: 'boom' },
+    ])
+  })
+
+  it('deduplicates concurrent sync calls for the same aggregator', async () => {
+    let resolveSync: (outcome: SyncOutcome) => void = () => {}
+    const deferred = new Promise<SyncOutcome>((resolve) => {
+      resolveSync = resolve
+    })
+    class DeferredSyncService extends GameSyncService {
+      readonly aggregator = 'deferred'
+      sync = vi.fn(() => deferred)
+    }
+    const service = new DeferredSyncService()
+    const resolver = new GameResolver(new InMemoryGameRepository()).addSyncService(service)
+
+    const first = resolver.sync('deferred')
+    const second = resolver.sync('deferred')
+    resolveSync({ aggregator: 'deferred', synced: 3, rejected: 0 })
+
+    const [firstResult, secondResult] = await Promise.all([first, second])
+
+    expect(service.sync).toHaveBeenCalledTimes(1)
+    expect(firstResult).toEqual([{ status: 'ok', aggregator: 'deferred', synced: 3, rejected: 0 }])
+    expect(secondResult).toEqual(firstResult)
+  })
+
+  it('dispatches a new call once the in-flight sync has settled', async () => {
+    class CountingSyncService extends GameSyncService {
+      readonly aggregator = 'counting'
+      sync = vi.fn<() => Promise<SyncOutcome>>(() =>
+        Promise.resolve({ aggregator: 'counting', synced: 1, rejected: 0 }),
+      )
+    }
+    const service = new CountingSyncService()
+    const resolver = new GameResolver(new InMemoryGameRepository()).addSyncService(service)
+
+    await resolver.sync('counting')
+    await resolver.sync('counting')
+
+    expect(service.sync).toHaveBeenCalledTimes(2)
   })
 })

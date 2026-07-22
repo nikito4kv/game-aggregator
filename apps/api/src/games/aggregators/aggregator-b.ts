@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { GameRepository } from '../repository.js'
+import { UpstreamError } from '../errors.js'
 import { AdapterGameSyncService, type AdaptResult } from '../game-sync-service.js'
 
 const gameSchema = z.object({
@@ -32,14 +33,20 @@ export class AggregatorBSyncService extends AdapterGameSyncService<unknown> {
   constructor(
     repository: GameRepository,
     private readonly url: string,
+    timeoutMs?: number,
   ) {
-    super(repository)
+    super(repository, timeoutMs)
   }
 
   protected async fetchGames(): Promise<readonly unknown[]> {
-    const response = await fetch(this.url)
-    if (!response.ok) throw new Error(`Aggregator B returned ${response.status}`)
-    return responseSchema.parse(await response.json()).data
+    const payload = await this.request(this.url)
+    try {
+      return responseSchema.parse(payload).data
+    } catch (error) {
+      throw new UpstreamError(`${this.aggregator} returned an invalid response`, this.aggregator, {
+        cause: error,
+      })
+    }
   }
 
   protected adapt(item: unknown): AdaptResult {

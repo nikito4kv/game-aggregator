@@ -1,7 +1,16 @@
 import { createApp } from './app.js'
 import { createContainer } from './container.js'
+import { logger } from './logger.js'
 
 const port = 3001
-createApp(createContainer()).listen(port, () => {
-  process.stdout.write(`API listening on http://localhost:${port}\n`)
+
+const server = createApp(createContainer()).listen(port, () => {
+  logger.info(`API listening on http://localhost:${port}`)
 })
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.on(signal, () => {
+    logger.info('shutting down', { signal })
+    server.close(() => process.exit(0))
+  })
+}
