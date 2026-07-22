@@ -15,9 +15,13 @@ export async function fetchGames(): Promise<readonly GameResponse[]> {
 }
 
 export async function launchGame(gameId: string): Promise<LaunchResponse> {
-  return launchResponseSchema.parse(await readJson(await fetch(`/api/games/${gameId}/launch`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: '{}',
-  })))
+  return launchResponseSchema.parse(
+    await readJson(
+      await fetch(`/api/games/${gameId}/launch`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: '{}',
+      }),
+    ),
+  )
 }

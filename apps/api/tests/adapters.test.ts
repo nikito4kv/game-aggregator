@@ -4,11 +4,22 @@ import { adaptAggregatorBGame } from '../src/games/aggregators/aggregator-b.js'
 
 describe('aggregator adapters', () => {
   it('adapts Aggregator A snake_case fields', () => {
-    expect(adaptAggregatorAGame({
-      game_id: 'a-1', game_name: 'A Game', studio: 'Studio A', game_type: 'slots',
-    })).toEqual({
+    expect(
+      adaptAggregatorAGame({
+        game_id: 'a-1',
+        game_name: 'A Game',
+        studio: 'Studio A',
+        game_type: 'slots',
+      }),
+    ).toEqual({
       ok: true,
-      game: { aggregator: 'aggregator-a', externalId: 'a-1', name: 'A Game', provider: 'Studio A', category: 'slots' },
+      game: {
+        aggregator: 'aggregator-a',
+        externalId: 'a-1',
+        name: 'A Game',
+        provider: 'Studio A',
+        category: 'slots',
+      },
     })
   })
 
@@ -17,11 +28,22 @@ describe('aggregator adapters', () => {
   })
 
   it('adapts Aggregator B camelCase fields', () => {
-    expect(adaptAggregatorBGame({
-      id: 'b-1', title: 'B Game', provider: 'Studio B', category: 'live',
-    })).toEqual({
+    expect(
+      adaptAggregatorBGame({
+        id: 'b-1',
+        title: 'B Game',
+        provider: 'Studio B',
+        category: 'live',
+      }),
+    ).toEqual({
       ok: true,
-      game: { aggregator: 'aggregator-b', externalId: 'b-1', name: 'B Game', provider: 'Studio B', category: 'live' },
+      game: {
+        aggregator: 'aggregator-b',
+        externalId: 'b-1',
+        name: 'B Game',
+        provider: 'Studio B',
+        category: 'live',
+      },
     })
   })
 

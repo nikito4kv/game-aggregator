@@ -13,8 +13,10 @@ export const game: GameResponse = {
 
 export const server = setupServer(
   http.get('/api/games', () => HttpResponse.json([game])),
-  http.post('/api/games/:id/launch', ({ params }) => HttpResponse.json({
-    gameId: params.id,
-    launchUrl: 'https://games.example/launch/test',
-  })),
+  http.post('/api/games/:id/launch', ({ params }) =>
+    HttpResponse.json({
+      gameId: params.id,
+      launchUrl: 'https://games.example/launch/test',
+    }),
+  ),
 )

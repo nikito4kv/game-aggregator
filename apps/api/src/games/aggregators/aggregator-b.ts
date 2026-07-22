@@ -29,7 +29,10 @@ export function adaptAggregatorBGame(value: unknown): AdaptResult {
 export class AggregatorBSyncService extends AdapterGameSyncService<unknown> {
   readonly aggregator = 'aggregator-b'
 
-  constructor(repository: GameRepository, private readonly url: string) {
+  constructor(
+    repository: GameRepository,
+    private readonly url: string,
+  ) {
     super(repository)
   }
 

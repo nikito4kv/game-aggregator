@@ -23,8 +23,9 @@ export class InMemoryGameRepository extends GameRepository {
   }
 
   private store(draft: GameDraft): Game {
-    const existing = [...this.#games.values()].find((game) =>
-      game.aggregator === draft.aggregator && game.externalId === draft.externalId)
+    const existing = [...this.#games.values()].find(
+      (game) => game.aggregator === draft.aggregator && game.externalId === draft.externalId,
+    )
     const game = { ...draft, id: existing?.id ?? randomUUID() }
     this.#games.set(game.id, game)
     return game

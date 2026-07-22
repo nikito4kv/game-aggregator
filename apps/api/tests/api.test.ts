@@ -8,7 +8,9 @@ import { InMemoryGameRepository } from '../src/games/in-memory-game-repository.j
 
 class FakeSyncService extends GameSyncService {
   readonly aggregator = 'test'
-  sync(): Promise<SyncResult> { return Promise.resolve({ aggregator: 'test', synced: 1, rejected: 0 }) }
+  sync(): Promise<SyncResult> {
+    return Promise.resolve({ aggregator: 'test', synced: 1, rejected: 0 })
+  }
 }
 
 describe('games API', () => {
@@ -16,30 +18,49 @@ describe('games API', () => {
   let gameId: string
 
   beforeEach(async () => {
-    const repository = new InMemoryGameRepository([{
-      aggregator: 'test', externalId: 'one', name: 'One', provider: 'Studio', category: 'slots',
-    }])
+    const repository = new InMemoryGameRepository([
+      {
+        aggregator: 'test',
+        externalId: 'one',
+        name: 'One',
+        provider: 'Studio',
+        category: 'slots',
+      },
+    ])
     gameId = (await repository.find())[0]?.id ?? ''
     const resolver = new GameResolver(repository).addSyncService(new FakeSyncService())
     app = createApp({ resolver, launchService: new GameLaunchService(repository) })
   })
 
   it('gets one game', async () => {
-    await request(app).get(`/games/${gameId}`).expect(200).expect(({ body }) => expect(body.id).toBe(gameId))
+    await request(app)
+      .get(`/games/${gameId}`)
+      .expect(200)
+      .expect(({ body }) => expect(body.id).toBe(gameId))
   })
 
   it('gets the game list', async () => {
-    await request(app).get('/games').expect(200).expect(({ body }) => expect(body).toHaveLength(1))
+    await request(app)
+      .get('/games')
+      .expect(200)
+      .expect(({ body }) => expect(body).toHaveLength(1))
   })
 
   it('launches a game', async () => {
-    await request(app).post(`/games/${gameId}/launch`).send({}).expect(200).expect(({ body }) => {
-      expect(body).toEqual({ gameId, launchUrl: 'https://games.example/launch/test/one' })
-    })
+    await request(app)
+      .post(`/games/${gameId}/launch`)
+      .send({})
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body).toEqual({ gameId, launchUrl: 'https://games.example/launch/test/one' })
+      })
   })
 
   it('synchronizes external games', async () => {
-    await request(app).post('/games/sync').send({ aggregator: 'test' }).expect(200)
+    await request(app)
+      .post('/games/sync')
+      .send({ aggregator: 'test' })
+      .expect(200)
       .expect(({ body }) => expect(body).toEqual([{ aggregator: 'test', synced: 1, rejected: 0 }]))
   })
 

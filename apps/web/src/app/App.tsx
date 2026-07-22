@@ -28,10 +28,25 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-5">
-          <div><p className="text-sm font-bold uppercase tracking-[0.25em] text-slate-500">BetCraft</p><h1 className="mt-2 text-4xl font-black tracking-tight text-slate-950">Game Gallery</h1></div>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-slate-500">BetCraft</p>
+            <h1 className="mt-2 text-4xl font-black tracking-tight text-slate-950">Game Gallery</h1>
+          </div>
           <nav className="flex gap-2" aria-label="Разделы">
-            <button className="rounded-lg border border-slate-300 bg-white px-4 py-2" aria-current={route === ROUTES.casino ? 'page' : undefined} onClick={() => navigate(ROUTES.casino)}>Casino</button>
-            <button className="rounded-lg border border-slate-300 bg-white px-4 py-2" aria-current={route === ROUTES.live ? 'page' : undefined} onClick={() => navigate(ROUTES.live)}>Live</button>
+            <button
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2"
+              aria-current={route === ROUTES.casino ? 'page' : undefined}
+              onClick={() => navigate(ROUTES.casino)}
+            >
+              Casino
+            </button>
+            <button
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2"
+              aria-current={route === ROUTES.live ? 'page' : undefined}
+              onClick={() => navigate(ROUTES.live)}
+            >
+              Live
+            </button>
           </nav>
         </header>
         {route === ROUTES.live ? <LivePage /> : <CasinoPage />}

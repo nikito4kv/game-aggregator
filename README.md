@@ -28,15 +28,15 @@ e2e/                      один сквозной сценарий
 
 ## Соответствие ТЗ
 
-| Пункт | Реализация / проверка |
-| --- | --- |
-| Абстрактные классы и `Game` | `apps/api/src/games/*.ts`, resolver/sync tests |
-| Четыре endpoint | `games-router.ts`, API tests |
-| Один resolver и несколько sync-сервисов | `game-resolver.ts`, `aggregators/`, unit tests |
-| Разные внешние модели и адаптеры | `aggregator-a.ts`, `aggregator-b.ts`, adapter tests |
-| Краткая модель БД | `apps/api/db/schema.sql`, ручная проверка |
-| Контекст, красная и зелёная кнопки, карточка | `apps/web/src/`, component tests |
-| Простой path без router-библиотеки | `App.tsx`, e2e test |
+| Пункт                                        | Реализация / проверка                               |
+| -------------------------------------------- | --------------------------------------------------- |
+| Абстрактные классы и `Game`                  | `apps/api/src/games/*.ts`, resolver/sync tests      |
+| Четыре endpoint                              | `games-router.ts`, API tests                        |
+| Один resolver и несколько sync-сервисов      | `game-resolver.ts`, `aggregators/`, unit tests      |
+| Разные внешние модели и адаптеры             | `aggregator-a.ts`, `aggregator-b.ts`, adapter tests |
+| Краткая модель БД                            | `apps/api/db/schema.sql`, ручная проверка           |
+| Контекст, красная и зелёная кнопки, карточка | `apps/web/src/`, component tests                    |
+| Простой path без router-библиотеки           | `App.tsx`, e2e test                                 |
 
 ## Запуск
 

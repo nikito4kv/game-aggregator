@@ -26,20 +26,37 @@ function route(handler: (request: Request, response: Response) => Promise<void>)
   }
 }
 
-export function createGamesRouter(resolver: GameResolverService, launchService: GameLaunchService): Router {
+export function createGamesRouter(
+  resolver: GameResolverService,
+  launchService: GameLaunchService,
+): Router {
   const router = Router()
-  router.get('/', route(async (_request, response) => {
-    response.json(gamesSchema.parse(await resolver.find()))
-  }))
-  router.get('/:id', route(async (request, response) => {
-    response.json(gameSchema.parse(await resolver.getById(parse(idSchema, request.params.id))))
-  }))
-  router.post('/sync', route(async (request, response) => {
-    const body = parse(syncRequestSchema, request.body)
-    response.json(syncResultsSchema.parse(await resolver.sync(body.aggregator)))
-  }))
-  router.post('/:id/launch', route(async (request, response) => {
-    response.json(launchResponseSchema.parse(await launchService.launch(parse(idSchema, request.params.id))))
-  }))
+  router.get(
+    '/',
+    route(async (_request, response) => {
+      response.json(gamesSchema.parse(await resolver.find()))
+    }),
+  )
+  router.get(
+    '/:id',
+    route(async (request, response) => {
+      response.json(gameSchema.parse(await resolver.getById(parse(idSchema, request.params.id))))
+    }),
+  )
+  router.post(
+    '/sync',
+    route(async (request, response) => {
+      const body = parse(syncRequestSchema, request.body)
+      response.json(syncResultsSchema.parse(await resolver.sync(body.aggregator)))
+    }),
+  )
+  router.post(
+    '/:id/launch',
+    route(async (request, response) => {
+      response.json(
+        launchResponseSchema.parse(await launchService.launch(parse(idSchema, request.params.id))),
+      )
+    }),
+  )
   return router
 }

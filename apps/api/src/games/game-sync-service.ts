@@ -2,8 +2,7 @@ import type { GameDraft } from './game.js'
 import type { GameRepository } from './repository.js'
 
 export type AdaptResult =
-  | { readonly ok: true; readonly game: GameDraft }
-  | { readonly ok: false; readonly message: string }
+  { readonly ok: true; readonly game: GameDraft } | { readonly ok: false; readonly message: string }
 
 export interface SyncResult {
   readonly aggregator: string

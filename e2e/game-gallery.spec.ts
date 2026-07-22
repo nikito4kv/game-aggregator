@@ -5,7 +5,10 @@ test('shows the game on both pages with brand buttons and launches it', async ({
   await expect(page.getByText('Fruit Fiesta')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Играть' })).toHaveClass(/bg-red-600/)
   await page.getByRole('button', { name: 'Играть' }).click()
-  await expect(page.getByRole('link', { name: 'Открыть игру' })).toHaveAttribute('href', /games\.example/)
+  await expect(page.getByRole('link', { name: 'Открыть игру' })).toHaveAttribute(
+    'href',
+    /games\.example/,
+  )
 
   await page.getByRole('button', { name: 'Live' }).click()
   await expect(page).toHaveURL(/\/live$/)

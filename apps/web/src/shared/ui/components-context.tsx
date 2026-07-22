@@ -1,4 +1,10 @@
-import { createContext, useContext, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  type ButtonHTMLAttributes,
+  type ComponentType,
+  type ReactNode,
+} from 'react'
 
 export interface UiComponents {
   readonly Button: ComponentType<ButtonHTMLAttributes<HTMLButtonElement>>
@@ -6,7 +12,13 @@ export interface UiComponents {
 
 const ComponentsContext = createContext<UiComponents | null>(null)
 
-export function ComponentsProvider({ components, children }: { readonly components: UiComponents; readonly children: ReactNode }) {
+export function ComponentsProvider({
+  components,
+  children,
+}: {
+  readonly components: UiComponents
+  readonly children: ReactNode
+}) {
   return <ComponentsContext.Provider value={components}>{children}</ComponentsContext.Provider>
 }
 

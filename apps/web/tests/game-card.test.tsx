@@ -11,7 +11,9 @@ import { game } from './test-server'
 function renderCard(components = CASINO_COMPONENTS) {
   return render(
     <QueryClientProvider client={new QueryClient()}>
-      <ComponentsProvider components={components}><GameCard game={game} /></ComponentsProvider>
+      <ComponentsProvider components={components}>
+        <GameCard game={game} />
+      </ComponentsProvider>
     </QueryClientProvider>,
   )
 }
@@ -30,6 +32,9 @@ describe('GameCard', () => {
     expect(screen.getByTestId('game-card')).toHaveTextContent('Fruit Fiesta')
     expect(screen.getByTestId('game-card')).toHaveTextContent('Demo Studio')
     await userEvent.setup().click(screen.getByRole('button', { name: 'Играть' }))
-    expect(await screen.findByRole('link', { name: 'Открыть игру' })).toHaveAttribute('href', 'https://games.example/launch/test')
+    expect(await screen.findByRole('link', { name: 'Открыть игру' })).toHaveAttribute(
+      'href',
+      'https://games.example/launch/test',
+    )
   })
 })
