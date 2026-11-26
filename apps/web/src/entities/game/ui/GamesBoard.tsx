@@ -1,4 +1,4 @@
-import type { SyncResult } from '@betcraft/game-contracts'
+import type { SyncResult } from '@game-aggregator/game-contracts'
 import { useQuery } from '@tanstack/react-query'
 import { useComponents } from '../../../shared/ui/components-context'
 import { useSyncGames } from '../api/games.mutations'

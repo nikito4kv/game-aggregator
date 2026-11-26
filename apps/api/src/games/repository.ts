@@ -1,4 +1,4 @@
-import type { GameId, GameQuery } from '@betcraft/game-contracts'
+import type { GameId, GameQuery } from '@game-aggregator/game-contracts'
 import type { Game, GameDraft } from './game.js'
 
 export interface Page<TEntity> {

@@ -1,4 +1,4 @@
-import type { GameId } from '@betcraft/game-contracts'
+import type { GameId } from '@game-aggregator/game-contracts'
 
 export interface Game {
   readonly id: GameId

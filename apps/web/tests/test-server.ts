@@ -1,4 +1,4 @@
-import { gameIdSchema, type GameResponse } from '@betcraft/game-contracts'
+import { gameIdSchema, type GameResponse } from '@game-aggregator/game-contracts'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 

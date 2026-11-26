@@ -1,4 +1,4 @@
-import { syncResultsSchema, type GameId, type GameQuery } from '@betcraft/game-contracts'
+import { syncResultsSchema, type GameId, type GameQuery } from '@game-aggregator/game-contracts'
 import request from 'supertest'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.js'

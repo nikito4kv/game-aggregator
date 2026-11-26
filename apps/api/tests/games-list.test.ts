@@ -1,6 +1,6 @@
 import request from 'supertest'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { gamesPageSchema } from '@betcraft/game-contracts'
+import { gamesPageSchema } from '@game-aggregator/game-contracts'
 import { createApp } from '../src/app.js'
 import { GameLaunchService } from '../src/games/game-launch-service.js'
 import { GameResolver } from '../src/games/game-resolver.js'

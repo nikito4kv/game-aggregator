@@ -1,4 +1,4 @@
-import { gameIdSchema, type GameQuery } from '@betcraft/game-contracts'
+import { gameIdSchema, type GameQuery } from '@game-aggregator/game-contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { NotFoundError } from '../src/games/errors.js'
 import { GameResolver } from '../src/games/game-resolver.js'

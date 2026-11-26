@@ -5,7 +5,7 @@ import {
   type GamesPage,
   type LaunchResponse,
   type SyncResult,
-} from '@betcraft/game-contracts'
+} from '@game-aggregator/game-contracts'
 
 async function readJson(response: Response): Promise<unknown> {
   if (!response.ok) throw new Error('API request failed')

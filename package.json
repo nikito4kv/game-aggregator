@@ -1,5 +1,5 @@
 {
-  "name": "betcraft-game-aggregator",
+  "name": "game-aggregator",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,16 +9,16 @@
     "packages/game-contracts"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace @betcraft/api",
-    "dev:web": "npm run dev --workspace @betcraft/web",
+    "dev": "npm run dev --workspace @game-aggregator/api",
+    "dev:web": "npm run dev --workspace @game-aggregator/web",
     "dev:aggregators": "node scripts/dev-aggregators.mjs",
-    "typecheck": "npm run build --workspace @betcraft/game-contracts && tsc -p tsconfig.json --noEmit && npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build --workspace @game-aggregator/game-contracts && tsc -p tsconfig.json --noEmit && npm run typecheck --workspaces --if-present",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write . --ignore-path .prettierignore --ignore-path .git/info/exclude",
     "format:check": "prettier --check . --ignore-path .prettierignore --ignore-path .git/info/exclude",
     "test": "npm run test --workspaces --if-present",
     "test:e2e": "npm run build && playwright test",
-    "build": "npm run build --workspace @betcraft/game-contracts && npm run build --workspace @betcraft/api && npm run build --workspace @betcraft/web",
+    "build": "npm run build --workspace @game-aggregator/game-contracts && npm run build --workspace @game-aggregator/api && npm run build --workspace @game-aggregator/web",
     "verify": "npm run format:check && npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e"
   },
   "devDependencies": {

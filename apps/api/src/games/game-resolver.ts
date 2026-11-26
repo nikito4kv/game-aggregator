@@ -1,4 +1,4 @@
-import type { GameId, GameQuery, SyncResult } from '@betcraft/game-contracts'
+import type { GameId, GameQuery, SyncResult } from '@game-aggregator/game-contracts'
 import { logger } from '../logger.js'
 import { NotFoundError } from './errors.js'
 import type { Game } from './game.js'

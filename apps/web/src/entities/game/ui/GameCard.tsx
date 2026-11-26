@@ -1,4 +1,4 @@
-import type { GameResponse } from '@betcraft/game-contracts'
+import type { GameResponse } from '@game-aggregator/game-contracts'
 import { useLaunchGame } from '../api/games.mutations'
 import { useComponents } from '../../../shared/ui/components-context'
 import styles from './GameCard.module.scss'

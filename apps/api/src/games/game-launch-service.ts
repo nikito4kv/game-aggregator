@@ -1,4 +1,4 @@
-import type { GameId } from '@betcraft/game-contracts'
+import type { GameId } from '@game-aggregator/game-contracts'
 import { NotFoundError } from './errors.js'
 import type { GameRepository } from './repository.js'
 

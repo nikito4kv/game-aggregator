@@ -1,4 +1,4 @@
-import type { GameQuery } from '@betcraft/game-contracts'
+import type { GameQuery } from '@game-aggregator/game-contracts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { AggregatorASyncService } from '../src/games/aggregators/aggregator-a.js'

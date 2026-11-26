@@ -29,7 +29,9 @@ export function App() {
       <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-slate-500">BetCraft</p>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-slate-500">
+              Game Aggregator
+            </p>
             <h1 className="mt-2 text-4xl font-black tracking-tight text-slate-950">Game Gallery</h1>
           </div>
           <nav className="flex gap-2" aria-label="Разделы">

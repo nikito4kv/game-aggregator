@@ -5,7 +5,7 @@ import {
   syncResultsSchema,
   type GameResponse,
   type LaunchResponse,
-} from '@betcraft/game-contracts'
+} from '@game-aggregator/game-contracts'
 import { Router, type NextFunction, type Request, type Response } from 'express'
 import type { z } from 'zod'
 import type { Game } from './game.js'
